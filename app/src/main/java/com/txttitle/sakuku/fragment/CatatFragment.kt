@@ -29,6 +29,14 @@ class CatatFragment : Fragment() {
     private var sedangFormatNominal = false
     private val kantongList = arrayOf("Tunai", "Bank BCA", "GoPay", "OVO", "ShopeePay")
 
+    private val kategoriPengeluaran = arrayOf(
+        "Makan & Minum", "Transportasi", "Tagihan",
+        "Belanja", "Kesehatan", "Lainnya"
+    )
+    private val kategoriPemasukan = arrayOf(
+        "Gaji", "Bonus", "Lainnya"
+    )
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
@@ -39,14 +47,11 @@ class CatatFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Setup pilihan kategori
-        val kategoriList = arrayOf(
-            "Makan & Minum", "Transportasi", "Tagihan",
-            "Belanja", "Kesehatan", "Gaji", "Bonus", "Lainnya"
-        )
-        val katAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, kategoriList)
-        katAdapter.setDropDownViewResource(R.layout.item_spinner_dropdown)
-        binding.spinnerKategori.adapter = katAdapter
+        // Terapkan mode awal (Pengeluaran) dan dengarkan perubahan RadioGroup
+        aturModeTransaksi(isPemasukan = binding.radioPemasukan.isChecked)
+        binding.radioTipe.setOnCheckedChangeListener { _, checkedId ->
+            aturModeTransaksi(isPemasukan = (checkedId == R.id.radioPemasukan))
+        }
 
         // Setup Pilihan Sumber Kantong & pilih kantong default dari SharedPreferences
         val kantongAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, kantongList)
@@ -111,10 +116,27 @@ class CatatFragment : Fragment() {
                 val kategori = binding.spinnerKategori.selectedItem?.toString() ?: "Lainnya"
                 val kantong = binding.spinnerKantong.selectedItem?.toString() ?: "Tunai"
                 val catatan = binding.edtCatatan.text.toString().trim()
-                val isPrioritas = if (binding.checkPrioritas.isChecked) "1" else "0"
+                val isPrioritas = if (tipe == "PENGELUARAN" && binding.checkPrioritas.isChecked) "1" else "0"
 
                 simpanTransaksi(judul, nominalStr, tipe, kategori, kantong, catatan, isPrioritas)
             }
+        }
+    }
+
+    // Sesuaikan isi spinner kategori, hint judul, dan tampilan checkbox prioritas
+    private fun aturModeTransaksi(isPemasukan: Boolean) {
+        val daftarKategori = if (isPemasukan) kategoriPemasukan else kategoriPengeluaran
+        val katAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, daftarKategori)
+        katAdapter.setDropDownViewResource(R.layout.item_spinner_dropdown)
+        binding.spinnerKategori.adapter = katAdapter
+
+        if (isPemasukan) {
+            binding.inputLayoutJudul.hint = "Judul Catatan (Contoh: Gaji Bulanan)"
+            binding.checkPrioritas.isChecked = false
+            binding.checkPrioritas.visibility = View.GONE
+        } else {
+            binding.inputLayoutJudul.hint = "Judul Catatan (Contoh: Belanja Harian)"
+            binding.checkPrioritas.visibility = View.VISIBLE
         }
     }
 
@@ -209,8 +231,7 @@ class CatatFragment : Fragment() {
         binding.edtJudul.setText("")
         binding.edtNominal.setText("")
         binding.edtCatatan.setText("")
-        binding.spinnerKategori.setSelection(0)
+        aturModeTransaksi(isPemasukan = false)
         terapkanKantongDefault()
-        binding.checkPrioritas.isChecked = false
     }
 }

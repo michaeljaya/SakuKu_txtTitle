@@ -76,7 +76,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:hint="Judul Catatan (Contoh: Nasi Padang)"
+            android:hint="Judul Catatan (Contoh: Belanja Harian)"
             app:boxBackgroundColor="@color/surface_white"
             app:boxCornerRadiusBottomEnd="8dp"
             app:boxCornerRadiusBottomStart="8dp"
