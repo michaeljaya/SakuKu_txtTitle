@@ -55,6 +55,23 @@ class BerandaFragment : Fragment() {
         }
     }
 
+    // Tampilkan daftar transaksi jika ada, atau pesan kosong jika belum ada data
+    private fun updateRecentList() {
+        if (!isAdded || view == null) return
+        if (recentList.isEmpty()) {
+            binding.rvRecentTransaksi.visibility = View.GONE
+            binding.layoutEmptyBeranda.visibility = View.VISIBLE
+        } else {
+            binding.rvRecentTransaksi.visibility = View.VISIBLE
+            binding.layoutEmptyBeranda.visibility = View.GONE
+            with(binding.rvRecentTransaksi) {
+                layoutManager = LinearLayoutManager(context)
+                setHasFixedSize(true)
+                adapter = TransaksiAdapter(recentList)
+            }
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         updateGreeting()
@@ -267,22 +284,25 @@ class BerandaFragment : Fragment() {
                             for (i in 0 until batas) {
                                 recentList.add(allList[i])
                             }
-
-                            with(binding.rvRecentTransaksi) {
-                                layoutManager = LinearLayoutManager(context)
-                                setHasFixedSize(true)
-                                adapter = TransaksiAdapter(recentList)
-                            }
+                            updateRecentList()
                             berhasil = true
                         }
                     } catch (e: Exception) {
                         e.printStackTrace()
+                    }
+                    if (!berhasil) {
+                        recentList.clear()
+                        updateRecentList()
                     }
                     tandaiPermintaanSelesai(berhasil)
                 }
             },
             {
                 it.printStackTrace()
+                if (isAdded && view != null) {
+                    recentList.clear()
+                    updateRecentList()
+                }
                 tandaiPermintaanSelesai(false)
             }
         )
