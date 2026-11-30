@@ -345,10 +345,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:layout_marginTop="14dp"
-                    android:backgroundTint="@color/pine_primary"
+                    android:backgroundTint="@color/btn_preferensi_bg"
+                    android:enabled="false"
                     android:text="Simpan Preferensi"
                     android:textAllCaps="false"
-                    android:textColor="@color/surface_white"
+                    android:textColor="@color/btn_preferensi_text"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     app:cornerRadius="10dp" />

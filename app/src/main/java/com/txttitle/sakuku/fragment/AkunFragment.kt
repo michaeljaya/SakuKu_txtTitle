@@ -9,6 +9,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.fragment.app.Fragment
@@ -21,6 +22,8 @@ class AkunFragment : Fragment() {
 
     private lateinit var binding: FragmentAkunBinding
     private var sedangFormatBatas = false
+    private var savedKantongPref = "Tunai"
+    private var savedBatasPref = 0L
 
     private val PREF_NAME = "SakuKuPreferences"
     private val KEY_USER_NAME = "user_display_name"
@@ -47,6 +50,7 @@ class AkunFragment : Fragment() {
             val currentName = shared.getString(KEY_USER_NAME, "") ?: ""
             binding.edtUserName.setText(currentName)
             aturModeEditNama(aktif = true)
+            // Tunggu layout EditText selesai berubah ke VISIBLE sebelum meminta fokus dan membuka keyboard
             binding.edtUserName.post {
                 if (!isAdded) return@post
                 binding.edtUserName.requestFocus()
@@ -64,7 +68,7 @@ class AkunFragment : Fragment() {
             simpanNamaInline(shared)
         }
 
-        // tekan Enter dari keyboard untuk langsung menyimpan nama
+        // Simpan nama langsung saat tombol Enter pada keyboard ditekan
         binding.edtUserName.setOnKeyListener { _, keyCode, event ->
             if (keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP) {
                 simpanNamaInline(shared)
@@ -80,11 +84,13 @@ class AkunFragment : Fragment() {
     private fun aturModeEditNama(aktif: Boolean) {
         if (aktif) {
             binding.txtDisplayName.visibility = View.GONE
+            // Sembunyikan subtitle saat edit agar tidak tertutup penanda handle kursor
             binding.txtRoleSubtitle.visibility = View.GONE
             binding.cardBtnEditNama.visibility = View.GONE
             binding.edtUserName.visibility = View.VISIBLE
             binding.layoutAksiEditNama.visibility = View.VISIBLE
         } else {
+            // Lepas fokus dan tutup keyboard sebelum EditText disembunyikan
             tutupFokusDanKeyboard(binding.edtUserName)
             binding.edtUserName.visibility = View.GONE
             binding.layoutAksiEditNama.visibility = View.GONE
@@ -95,6 +101,7 @@ class AkunFragment : Fragment() {
     }
 
     private fun tutupFokusDanKeyboard(targetView: View) {
+        // Pindahkan fokus ke container non-input agar kursor dan garis aktif langsung hilang
         targetView.clearFocus()
         binding.layoutKontenAkun.requestFocus()
         val imm = context?.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
@@ -118,17 +125,30 @@ class AkunFragment : Fragment() {
     }
 
     private fun setupPreferensiPencatatan(shared: android.content.SharedPreferences) {
+        // Simpan nilai awal preferensi sebagai pembanding status aktif tombol simpan
+        val rawKantong = shared.getString(KEY_DEFAULT_KANTONG, "Tunai") ?: "Tunai"
+        val idxKantong = kantongList.indexOf(rawKantong).coerceAtLeast(0)
+        savedKantongPref = kantongList[idxKantong]
+        savedBatasPref = shared.getLong(KEY_BATAS_PENGELUARAN, 0L)
+
         val kantongAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, kantongList)
         kantongAdapter.setDropDownViewResource(R.layout.item_spinner_dropdown)
         binding.spinnerDefaultKantong.adapter = kantongAdapter
+        binding.spinnerDefaultKantong.setSelection(idxKantong, false)
 
-        val savedKantong = shared.getString(KEY_DEFAULT_KANTONG, "Tunai") ?: "Tunai"
-        val idxKantong = kantongList.indexOf(savedKantong).coerceAtLeast(0)
-        binding.spinnerDefaultKantong.setSelection(idxKantong)
+        if (savedBatasPref > 0L) {
+            sedangFormatBatas = true
+            binding.edtBatasPengeluaran.setText(formatRibuan(savedBatasPref))
+            sedangFormatBatas = false
+        }
+        perbaruiStatusTombolPreferensi()
 
-        val savedBatas = shared.getLong(KEY_BATAS_PENGELUARAN, 0L)
-        if (savedBatas > 0L) {
-            binding.edtBatasPengeluaran.setText(formatRibuan(savedBatas))
+        binding.spinnerDefaultKantong.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                perbaruiStatusTombolPreferensi()
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
 
         binding.edtBatasPengeluaran.addTextChangedListener(object : TextWatcher {
@@ -136,6 +156,7 @@ class AkunFragment : Fragment() {
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
 
             override fun afterTextChanged(s: Editable?) {
+                // Untuk cegah loop rekursif saat format ribuan menulis ulang teks, lalu cek ulang perubahan
                 if (sedangFormatBatas) return
                 sedangFormatBatas = true
                 val digitSaja = s?.toString()?.filter { it.isDigit() } ?: ""
@@ -152,23 +173,46 @@ class AkunFragment : Fragment() {
                     }
                 }
                 sedangFormatBatas = false
+                perbaruiStatusTombolPreferensi()
             }
         })
 
         binding.btnSimpanPreferensi.setOnClickListener {
             val kantongDipilih = binding.spinnerDefaultKantong.selectedItem?.toString() ?: "Tunai"
-            val batasStr = binding.edtBatasPengeluaran.text.toString().replace(".", "").trim()
-            val batasNominal = batasStr.toLongOrNull() ?: 0L
+            val batasNominal = ambilBatasDariInput()
 
             shared.edit()
                 .putString(KEY_DEFAULT_KANTONG, kantongDipilih)
                 .putLong(KEY_BATAS_PENGELUARAN, batasNominal)
                 .apply()
 
+            // Sinkronkan pembanding agar tombol otomatis nonaktif dan bersihkan input jika batas disetel 0
+            savedKantongPref = kantongDipilih
+            savedBatasPref = batasNominal
+            if (batasNominal == 0L && !binding.edtBatasPengeluaran.text.isNullOrEmpty()) {
+                sedangFormatBatas = true
+                binding.edtBatasPengeluaran.setText("")
+                sedangFormatBatas = false
+            }
+            perbaruiStatusTombolPreferensi()
             tutupFokusDanKeyboard(binding.edtBatasPengeluaran)
+
             val infoBatas = if (batasNominal > 0L) "Batas Rp ${formatRibuan(batasNominal)}" else "Acuan total pemasukan"
             Toast.makeText(context, "Preferensi disimpan ($kantongDipilih, $infoBatas)", Toast.LENGTH_SHORT).show()
         }
+    }
+
+    private fun ambilBatasDariInput(): Long {
+        val batasStr = binding.edtBatasPengeluaran.text.toString().replace(".", "").trim()
+        return batasStr.toLongOrNull() ?: 0L
+    }
+
+    private fun perbaruiStatusTombolPreferensi() {
+        // Tombol hanya aktif bila kantong atau nominal batas berbeda dari nilai terakhir yang disimpan
+        val kantongDipilih = binding.spinnerDefaultKantong.selectedItem?.toString() ?: "Tunai"
+        val batasInput = ambilBatasDariInput()
+        val adaPerubahan = (kantongDipilih != savedKantongPref) || (batasInput != savedBatasPref)
+        binding.btnSimpanPreferensi.isEnabled = adaPerubahan
     }
 
     private fun formatRibuan(nilai: Long): String {

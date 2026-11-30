@@ -191,6 +191,7 @@ class BerandaFragment : Fragment() {
                                 0.0
                             }
 
+                            // Skala 0-10000 menjaga presisi dua desimal persen pada progress bar yang terjepit 0-100%
                             val progressSkala = (persen.coerceIn(0.0, 100.0) * 100).toInt()
                             binding.progressAnggaran.max = 10000
                             binding.progressAnggaran.progress = progressSkala
@@ -211,6 +212,7 @@ class BerandaFragment : Fragment() {
                                 "$persenTeks% terpakai"
                             }
 
+                            // Ambang batas warna indikator
                             val colorResId = when {
                                 persen >= 100.0 -> R.color.expense_rose
                                 persen > 80.0 -> R.color.budget_amber

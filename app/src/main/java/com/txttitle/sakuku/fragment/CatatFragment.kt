@@ -153,6 +153,7 @@ class CatatFragment : Fragment() {
         super.onDestroyView()
     }
 
+    // Baca kantong default dari Preferensi Profil fallback ke indeks 0
     private fun terapkanKantongDefault() {
         val ctx = context ?: return
         val savedKantong = ctx.getSharedPreferences("SakuKuPreferences", Context.MODE_PRIVATE)
@@ -227,11 +228,17 @@ class CatatFragment : Fragment() {
     }
 
     private fun resetForm() {
+        val sebelumnyaPemasukan = binding.radioPemasukan.isChecked
         binding.radioPengeluaran.isChecked = true
         binding.edtJudul.setText("")
         binding.edtNominal.setText("")
         binding.edtCatatan.setText("")
-        aturModeTransaksi(isPemasukan = false)
+        // Reset centang, aturModeTransaksi(false) hanya mengatur visibilitas
+        binding.checkPrioritas.isChecked = false
+        // Jika sebelumnya Pemasukan, listener radioTipe sudah memanggil aturModeTransaksi(false)
+        if (!sebelumnyaPemasukan) {
+            aturModeTransaksi(isPemasukan = false)
+        }
         terapkanKantongDefault()
     }
 }
