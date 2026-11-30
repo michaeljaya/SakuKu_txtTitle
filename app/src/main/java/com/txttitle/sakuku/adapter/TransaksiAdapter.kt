@@ -31,6 +31,19 @@ class TransaksiAdapter(val listTransaksi: ArrayList<TransaksiData>) :
             txtJudul.text = item.judul
             txtSubDetail.text = "${item.kategori} · ${item.kantong} · ${item.tanggal}"
 
+            // Pilih ikon sesuai kategori transaksi
+            val iconRes = when (item.kategori) {
+                "Makan & Minum" -> R.drawable.baseline_restaurant_24
+                "Transportasi" -> R.drawable.baseline_directions_car_24
+                "Tagihan" -> R.drawable.baseline_receipt_long_24
+                "Belanja" -> R.drawable.baseline_shopping_bag_24
+                "Kesehatan" -> R.drawable.baseline_medical_services_24
+                "Gaji" -> R.drawable.baseline_payments_24
+                "Bonus" -> R.drawable.baseline_card_giftcard_24
+                else -> R.drawable.baseline_category_24
+            }
+            imgKategori.setImageResource(iconRes)
+
             if (item.tipe == "PEMASUKAN") {
                 txtNominal.text = "+Rp $nominalFormat"
                 txtNominal.setTextColor(root.context.getColor(R.color.income_green))
