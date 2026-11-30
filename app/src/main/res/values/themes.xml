@@ -42,4 +42,16 @@
         <item name="cornerSizeBottomLeft">0dp</item>
         <item name="cornerSizeBottomRight">0dp</item>
     </style>
+
+    <!-- Warna kursor dan penanda handle input agar kontras di atas latar hijau gelap -->
+    <style name="ThemeOverlay.SakuKu.EditOnPine" parent="">
+        <item name="colorControlActivated">@color/lime_accent</item>
+        <item name="colorControlNormal">@color/pine_subtle</item>
+        <item name="colorSecondary">@color/lime_accent</item>
+        <item name="colorAccent">@color/lime_accent</item>
+        <item name="android:colorControlActivated">@color/lime_accent</item>
+        <item name="android:colorControlNormal">@color/pine_subtle</item>
+        <item name="android:colorAccent">@color/lime_accent</item>
+        <item name="android:textColorHighlight">#55B8F255</item>
+    </style>
 </resources>

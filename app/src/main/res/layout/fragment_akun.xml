@@ -5,288 +5,499 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/canvas_stone"
+    android:clipChildren="false"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutKontenAkun"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="20dp"
-        android:paddingBottom="96dp">
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:paddingStart="16dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="24dp">
 
-        <!-- Header Layar Akun -->
         <TextView
             android:id="@+id/txtAkunHeader"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Profil Pengguna"
+            android:text="Pengaturan &amp; Profil Pengguna"
             android:textColor="@color/text_primary"
             android:textSize="22sp"
             android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Avatar Profil Tengah -->
-        <ImageView
-            android:id="@+id/imgAvatarProfile"
-            android:layout_width="96dp"
-            android:layout_height="96dp"
-            android:layout_marginTop="28dp"
-            android:background="@drawable/bg_spinner"
-            android:backgroundTint="@color/pine_subtle"
-            android:padding="20dp"
-            android:src="@drawable/baseline_person_24"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/txtAkunHeader"
-            app:tint="@color/pine_primary" />
-
-        <!-- Nama Pengguna & Ikon Pensil Edit -->
-        <TextView
-            android:id="@+id/txtDisplayName"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:text="Nama Belum Diatur"
-            android:textColor="@color/text_primary"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@+id/btnEditNama"
-            app:layout_constraintHorizontal_chainStyle="packed"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/imgAvatarProfile" />
-
-        <ImageView
-            android:id="@+id/btnEditNama"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/bg_spinner"
-            android:backgroundTint="@color/pine_subtle"
-            android:contentDescription="Ubah Nama"
-            android:padding="8dp"
-            android:src="@drawable/baseline_edit_24"
-            app:layout_constraintBottom_toBottomOf="@+id/txtDisplayName"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/txtDisplayName"
-            app:layout_constraintTop_toTopOf="@+id/txtDisplayName"
-            app:tint="@color/pine_primary" />
-
-        <!-- Subtitle Keterangan Pengguna -->
-        <TextView
-            android:id="@+id/txtRoleSubtitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Pengguna SakuKu"
-            android:textColor="@color/text_muted"
-            android:textSize="13sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/txtDisplayName" />
-
-        <!-- Card Form Ganti Nama (Default Tersembunyi, Muncul Saat Pensil Diklik) -->
+        <!-- Card 1: Profil Utama (Edit Nama Langsung Tanpa Card Tambahan/Popup) -->
         <androidx.cardview.widget.CardView
-            android:id="@+id/cardEditProfile"
+            android:id="@+id/cardProfilUtama"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:visibility="gone"
-            app:cardBackgroundColor="@color/surface_white"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/pine_primary"
             app:cardCornerRadius="16dp"
-            app:cardElevation="2dp"
+            app:cardElevation="4dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/txtRoleSubtitle"
-            tools:visibility="visible">
+            app:layout_constraintTop_toBottomOf="@+id/txtAkunHeader">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="20dp">
 
-                <TextView
-                    android:id="@+id/lblUbahNama"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Ubah Nama Profil"
-                    android:textColor="@color/text_primary"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardLogoAkun"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    app:cardBackgroundColor="@color/pine_deep"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent">
 
-                <!-- Input Nama Pengguna -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/inputLayoutUserName"
+                    <ImageView
+                        android:id="@+id/imgAvatarProfile"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/app_name"
+                        android:scaleType="fitCenter"
+                        android:scaleX="1.62"
+                        android:scaleY="1.62"
+                        android:src="@drawable/sakuku_launcher_fg" />
+                </androidx.cardview.widget.CardView>
+
+                <!-- Area Tengah: TextView Nama / EditText Langsung -->
+                <LinearLayout
+                    android:id="@+id/layoutNamaArea"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:hint="Masukkan Nama Anda"
-                    app:boxBackgroundColor="@color/surface_white"
-                    app:boxCornerRadiusBottomEnd="8dp"
-                    app:boxCornerRadiusBottomStart="8dp"
-                    app:boxCornerRadiusTopEnd="8dp"
-                    app:boxCornerRadiusTopStart="8dp"
-                    app:boxStrokeColor="@color/pine_primary"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/lblUbahNama">
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="10dp"
+                    android:orientation="vertical"
+                    app:layout_constraintBottom_toBottomOf="@+id/cardLogoAkun"
+                    app:layout_constraintEnd_toStartOf="@+id/containerAksiNama"
+                    app:layout_constraintStart_toEndOf="@+id/cardLogoAkun"
+                    app:layout_constraintTop_toTopOf="@+id/cardLogoAkun">
 
-                    <com.google.android.material.textfield.TextInputEditText
+                    <TextView
+                        android:id="@+id/txtDisplayName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Nama Belum Diatur"
+                        android:textColor="@color/surface_white"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <EditText
                         android:id="@+id/edtUserName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:backgroundTint="@color/lime_accent"
+                        android:hint="Masukkan Nama"
+                        android:imeOptions="actionDone"
                         android:inputType="textPersonName|textCapWords"
-                        android:textColor="@color/text_primary" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:maxLines="1"
+                        android:minHeight="44dp"
+                        android:paddingStart="0dp"
+                        android:paddingEnd="4dp"
+                        android:textColor="@color/surface_white"
+                        android:textColorHint="@color/pine_subtle"
+                        android:textSize="17sp"
+                        android:textStyle="bold"
+                        android:theme="@style/ThemeOverlay.SakuKu.EditOnPine"
+                        android:visibility="gone"
+                        tools:visibility="gone" />
 
-                <!-- Tombol Batal & Simpan Nama -->
-                <Button
-                    android:id="@+id/btnBatalEdit"
-                    style="?attr/materialButtonOutlinedStyle"
-                    android:layout_width="0dp"
-                    android:layout_height="50dp"
-                    android:layout_marginTop="18dp"
-                    android:layout_marginEnd="8dp"
-                    android:text="Batal"
-                    android:textColor="@color/text_muted"
-                    app:cornerRadius="10dp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/btnSimpanProfil"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutUserName"
-                    app:strokeColor="@color/border_control" />
+                    <TextView
+                        android:id="@+id/txtRoleSubtitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Pengguna SakuKu"
+                        android:textColor="@color/pine_subtle"
+                        android:textSize="13sp" />
+                </LinearLayout>
 
-                <Button
-                    android:id="@+id/btnSimpanProfil"
-                    android:layout_width="0dp"
-                    android:layout_height="50dp"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="18dp"
-                    android:backgroundTint="@color/pine_primary"
-                    android:text="Simpan"
-                    android:textColor="@color/surface_white"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="10dp"
-                    app:layout_constraintBottom_toBottomOf="parent"
+                <!-- Wadah Aksi Nama (Pensil vs Batal & Simpan) tanpa Barrier -->
+                <FrameLayout
+                    android:id="@+id/containerAksiNama"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toBottomOf="@+id/cardLogoAkun"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@+id/btnBatalEdit"
-                    app:layout_constraintTop_toBottomOf="@+id/inputLayoutUserName" />
+                    app:layout_constraintTop_toTopOf="@+id/cardLogoAkun">
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
-        </androidx.cardview.widget.CardView>
+                    <!-- Tombol Pensil -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardBtnEditNama"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        app:cardBackgroundColor="@color/pine_deep"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp">
 
-        <!-- Card Statistik Aktivitas Keuangan -->
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardStatistik"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            app:cardBackgroundColor="@color/surface_white"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="2dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/cardEditProfile">
+                        <ImageView
+                            android:id="@+id/btnEditNama"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:clickable="true"
+                            android:contentDescription="Ubah Nama"
+                            android:focusable="true"
+                            android:padding="11dp"
+                            android:src="@drawable/baseline_edit_24"
+                            app:tint="@color/lime_accent" />
+                    </androidx.cardview.widget.CardView>
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="20dp">
+                    <!-- Tombol Aksi Edit Inline (Batal & Simpan) -->
+                    <LinearLayout
+                        android:id="@+id/layoutAksiEditNama"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        tools:visibility="gone">
 
-                <TextView
-                    android:id="@+id/lblStatistikTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Statistik Akun"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_marginEnd="6dp"
+                            app:cardBackgroundColor="@color/pine_deep"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp">
 
-                <TextView
-                    android:id="@+id/lblStatistikSubtitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Ringkasan catatan &amp; informasi aplikasi"
-                    android:textColor="@color/text_muted"
-                    android:textSize="12sp"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/lblStatistikTitle" />
+                            <ImageView
+                                android:id="@+id/btnBatalEdit"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:clickable="true"
+                                android:contentDescription="Batal Ubah Nama"
+                                android:focusable="true"
+                                android:padding="11dp"
+                                android:src="@drawable/baseline_close_24"
+                                app:tint="@color/pine_subtle" />
+                        </androidx.cardview.widget.CardView>
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            app:cardBackgroundColor="@color/lime_accent"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp">
+
+                            <ImageView
+                                android:id="@+id/btnSimpanProfil"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:clickable="true"
+                                android:contentDescription="Simpan Nama"
+                                android:focusable="true"
+                                android:padding="11dp"
+                                android:src="@drawable/baseline_check_24"
+                                app:tint="@color/pine_deep" />
+                        </androidx.cardview.widget.CardView>
+                    </LinearLayout>
+                </FrameLayout>
 
                 <View
-                    android:id="@+id/dividerStatistik1"
+                    android:id="@+id/dividerVersi"
                     android:layout_width="0dp"
                     android:layout_height="1dp"
-                    android:layout_marginTop="14dp"
-                    android:background="@color/surface_muted"
+                    android:layout_marginTop="18dp"
+                    android:background="#25FFFFFF"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/lblStatistikSubtitle" />
+                    app:layout_constraintTop_toBottomOf="@+id/cardLogoAkun" />
 
-                <!-- Baris 1: Total Catatan Transaksi -->
-                <TextView
-                    android:id="@+id/lblTotalCatatan"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="Total Catatan Transaksi"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="14sp"
-                    app:layout_constraintEnd_toStartOf="@+id/txtTotalCatatan"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/dividerStatistik1" />
-
-                <TextView
-                    android:id="@+id/txtTotalCatatan"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="0 Catatan"
-                    android:textColor="@color/text_primary"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    app:layout_constraintBottom_toBottomOf="@+id/lblTotalCatatan"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/lblTotalCatatan" />
-
-                <View
-                    android:id="@+id/dividerStatistik2"
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="12dp"
-                    android:background="@color/surface_muted"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/lblTotalCatatan" />
-
-                <!-- Baris 2: Versi Aplikasi -->
                 <TextView
                     android:id="@+id/lblAppVersion"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="14dp"
                     android:text="Versi Aplikasi"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="@color/pine_subtle"
                     android:textSize="14sp"
                     app:layout_constraintEnd_toStartOf="@+id/txtAppVersion"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/dividerStatistik2" />
+                    app:layout_constraintTop_toBottomOf="@+id/dividerVersi" />
 
                 <TextView
                     android:id="@+id/txtAppVersion"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="v1.0"
-                    android:textColor="@color/text_muted"
+                    android:textColor="@color/surface_white"
                     android:textSize="14sp"
+                    android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="@+id/lblAppVersion"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/lblAppVersion" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Card 2: Preferensi Pencatatan (SharedPreferences) -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardPreferensi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            app:cardBackgroundColor="@color/surface_white"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="1dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/cardProfilUtama">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Preferensi Pencatatan"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Kantong awal di Catat dan acuan batas pengeluaran di Beranda"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="Kantong Utama Default"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <Spinner
+                    android:id="@+id/spinnerDefaultKantong"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_spinner"
+                    android:popupBackground="@drawable/bg_spinner_popup" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Target Batas Pengeluaran"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/inputLayoutBatas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:hint="Contoh: 2.000.000"
+                    app:boxBackgroundColor="@color/surface_white"
+                    app:boxCornerRadiusBottomEnd="8dp"
+                    app:boxCornerRadiusBottomStart="8dp"
+                    app:boxCornerRadiusTopEnd="8dp"
+                    app:boxCornerRadiusTopStart="8dp"
+                    app:boxStrokeColor="@color/pine_primary"
+                    app:prefixText="Rp "
+                    app:prefixTextColor="@color/text_primary">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtBatasPengeluaran"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:digits="0123456789."
+                        android:inputType="number"
+                        android:textColor="@color/text_primary" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Kosongkan atau isi 0 bila ingin memakai total pemasukan sebagai acuan."
+                    android:textColor="@color/text_muted"
+                    android:textSize="11sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSimpanPreferensi"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="14dp"
+                    android:backgroundTint="@color/pine_primary"
+                    android:text="Simpan Preferensi"
+                    android:textAllCaps="false"
+                    android:textColor="@color/surface_white"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="10dp" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Card 3: Tentang Aplikasi & Pengembang -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardTentang"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            app:cardBackgroundColor="@color/surface_white"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="1dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/cardPreferensi">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Tentang Aplikasi &amp; Pengembang"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="SakuKu adalah aplikasi pencatat keuangan mandiri untuk memantau saldo, pemasukan, pengeluaran, dan analisis kategori secara praktis."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@color/surface_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="10dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Kelompok"
+                        android:textColor="@color/text_muted"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:text="txtTitle"
+                        android:textColor="@color/pine_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/surface_muted" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Anggota Kelompok"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:paddingVertical="4dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Michael Jaya"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="160424096"
+                        android:textColor="@color/text_muted"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="4dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Richard Gerard Soentanto"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="160424099"
+                        android:textColor="@color/text_muted"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="4dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Dylan Xisco Hidayat"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="160424106"
+                        android:textColor="@color/text_muted"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+            </LinearLayout>
         </androidx.cardview.widget.CardView>
 
     </androidx.constraintlayout.widget.ConstraintLayout>

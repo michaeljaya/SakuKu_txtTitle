@@ -1,5 +1,6 @@
 package com.txttitle.sakuku.fragment
 
+import android.content.Context
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -26,6 +27,7 @@ class CatatFragment : Fragment() {
     private lateinit var binding: FragmentCatatBinding
     private var requestQueue: RequestQueue? = null
     private var sedangFormatNominal = false
+    private val kantongList = arrayOf("Tunai", "Bank BCA", "GoPay", "OVO", "ShopeePay")
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -46,11 +48,11 @@ class CatatFragment : Fragment() {
         katAdapter.setDropDownViewResource(R.layout.item_spinner_dropdown)
         binding.spinnerKategori.adapter = katAdapter
 
-        // Setup Pilihan Sumber Kantong
-        val kantongList = arrayOf("Tunai", "Bank BCA", "GoPay", "OVO", "ShopeePay")
+        // Setup Pilihan Sumber Kantong & pilih kantong default dari SharedPreferences
         val kantongAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, kantongList)
         kantongAdapter.setDropDownViewResource(R.layout.item_spinner_dropdown)
         binding.spinnerKantong.adapter = kantongAdapter
+        terapkanKantongDefault()
 
         // Format pemisah ribuan titik saat mengetik nominal
         binding.edtNominal.addTextChangedListener(object : TextWatcher {
@@ -116,9 +118,25 @@ class CatatFragment : Fragment() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Terapkan kantong default saat form masih kosong agar draft yang sedang diisi tidak berubah
+        if (binding.edtJudul.text.isNullOrEmpty() && binding.edtNominal.text.isNullOrEmpty()) {
+            terapkanKantongDefault()
+        }
+    }
+
     override fun onDestroyView() {
         requestQueue?.cancelAll("CATAT")
         super.onDestroyView()
+    }
+
+    private fun terapkanKantongDefault() {
+        val ctx = context ?: return
+        val savedKantong = ctx.getSharedPreferences("SakuKuPreferences", Context.MODE_PRIVATE)
+            .getString("default_kantong", "Tunai") ?: "Tunai"
+        val idx = kantongList.indexOf(savedKantong).coerceAtLeast(0)
+        binding.spinnerKantong.setSelection(idx)
     }
 
     private fun getQueue(): RequestQueue? {
@@ -192,7 +210,7 @@ class CatatFragment : Fragment() {
         binding.edtNominal.setText("")
         binding.edtCatatan.setText("")
         binding.spinnerKategori.setSelection(0)
-        binding.spinnerKantong.setSelection(0)
+        terapkanKantongDefault()
         binding.checkPrioritas.isChecked = false
     }
 }

@@ -114,9 +114,9 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/surface_white"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="1dp"
+            app:cardBackgroundColor="@color/pine_primary"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/cardErrorAnalisis">
@@ -124,7 +124,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="16dp">
+                android:padding="20dp">
 
                 <TextView
                     android:id="@+id/lblArusKas"
@@ -132,7 +132,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="12dp"
                     android:text="Ringkasan Arus Kas"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/surface_white"
                     android:textSize="15sp"
                     android:textStyle="bold"
                     app:layout_constraintEnd_toStartOf="@+id/cardJumlahTransaksiAnalisis"
@@ -143,7 +143,7 @@
                     android:id="@+id/cardJumlahTransaksiAnalisis"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/pine_subtle"
+                    app:cardBackgroundColor="@color/pine_deep"
                     app:cardCornerRadius="8dp"
                     app:cardElevation="0dp"
                     app:layout_constraintBottom_toBottomOf="@+id/lblArusKas"
@@ -159,7 +159,7 @@
                         android:paddingEnd="10dp"
                         android:paddingBottom="4dp"
                         android:text="0 transaksi"
-                        android:textColor="@color/pine_primary"
+                        android:textColor="@color/pine_subtle"
                         android:textSize="11sp"
                         android:textStyle="bold" />
                 </androidx.cardview.widget.CardView>
@@ -170,7 +170,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
                     android:text="Total Masuk"
-                    android:textColor="@color/text_muted"
+                    android:textColor="@color/pine_subtle"
                     android:textSize="12sp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/lblArusKas" />
@@ -181,7 +181,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="+Rp 0"
-                    android:textColor="@color/income_green"
+                    android:textColor="@color/lime_accent"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
@@ -193,7 +193,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
                     android:text="Total Keluar"
-                    android:textColor="@color/text_muted"
+                    android:textColor="@color/pine_subtle"
                     android:textSize="12sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/lblArusKas" />
@@ -204,7 +204,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="-Rp 0"
-                    android:textColor="@color/expense_rose"
+                    android:textColor="@color/expense_on_pine"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -215,7 +215,7 @@
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_marginTop="14dp"
-                    android:background="@color/surface_muted"
+                    android:background="#25FFFFFF"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/txtAnalisisMasuk" />
@@ -226,7 +226,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="Arus Kas Bersih"
-                    android:textColor="@color/text_muted"
+                    android:textColor="@color/pine_subtle"
                     android:textSize="12sp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/dividerArusKas" />
@@ -237,7 +237,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="Rp 0"
-                    android:textColor="@color/pine_primary"
+                    android:textColor="@color/lime_accent"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
@@ -249,7 +249,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="Rata-rata Keluar"
-                    android:textColor="@color/text_muted"
+                    android:textColor="@color/pine_subtle"
                     android:textSize="12sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/dividerArusKas" />
@@ -260,7 +260,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="Rp 0 / transaksi"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="@color/amber_on_pine"
                     android:textSize="13sp"
                     android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="parent"

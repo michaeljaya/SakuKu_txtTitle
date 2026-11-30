@@ -26,5 +26,7 @@
     <!-- Financial Status -->
     <color name="income_green">#15803D</color>
     <color name="expense_rose">#BE123C</color>
+    <color name="expense_on_pine">#FFA69E</color>
     <color name="budget_amber">#B45309</color>
+    <color name="amber_on_pine">#FCD34D</color>
 </resources>

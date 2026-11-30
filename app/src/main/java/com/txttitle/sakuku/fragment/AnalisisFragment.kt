@@ -162,10 +162,10 @@ class AnalisisFragment : Fragment() {
         val selisih = ringkasan.total_masuk - ringkasan.total_keluar
         if (selisih >= 0) {
             binding.txtSelisihAnalisis.text = "+Rp ${formatAngka(selisih)}"
-            binding.txtSelisihAnalisis.setTextColor(ContextCompat.getColor(ctx, R.color.income_green))
+            binding.txtSelisihAnalisis.setTextColor(ContextCompat.getColor(ctx, R.color.lime_accent))
         } else {
             binding.txtSelisihAnalisis.text = "-Rp ${formatAngka(-selisih)}"
-            binding.txtSelisihAnalisis.setTextColor(ContextCompat.getColor(ctx, R.color.expense_rose))
+            binding.txtSelisihAnalisis.setTextColor(ContextCompat.getColor(ctx, R.color.expense_on_pine))
         }
     }
 

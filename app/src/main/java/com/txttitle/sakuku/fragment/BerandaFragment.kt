@@ -160,10 +160,15 @@ class BerandaFragment : Fragment() {
                             binding.txtTotalMasuk.text = "+Rp ${formatAngka(ringkasan.total_masuk)}"
                             binding.txtTotalKeluar.text = "-Rp ${formatAngka(ringkasan.total_keluar)}"
 
-                            // (total_keluar / total_masuk) * 100. Contoh: (164.000 / 10.100.000) * 100 = 1,62%
-                            val persen = if (ringkasan.total_masuk > 0) {
-                                (ringkasan.total_keluar / ringkasan.total_masuk) * 100.0
-                            } else if (ringkasan.total_keluar > 0) {
+                            val prefs = context?.getSharedPreferences("SakuKuPreferences", Context.MODE_PRIVATE)
+                            val batasPengeluaran = (prefs?.getLong("batas_pengeluaran", 0L) ?: 0L).toDouble()
+                            val pakaiBatasKhusus = batasPengeluaran > 0.0
+
+                            // Prioritaskan batas pengeluaran dari Profil jika sudah diisi; jika 0, fallback ke total pemasukan.
+                            val acuan = if (pakaiBatasKhusus) batasPengeluaran else ringkasan.total_masuk
+                            val persen = if (acuan > 0.0) {
+                                (ringkasan.total_keluar / acuan) * 100.0
+                            } else if (ringkasan.total_keluar > 0.0) {
                                 100.0
                             } else {
                                 0.0
@@ -176,14 +181,50 @@ class BerandaFragment : Fragment() {
                             val formatPersen = NumberFormat.getNumberInstance(Locale.forLanguageTag("id-ID"))
                             formatPersen.minimumFractionDigits = 0
                             formatPersen.maximumFractionDigits = 2
-                            binding.txtPersenAnggaran.text = "${formatPersen.format(persen)}% terpakai"
+                            val persenTeks = formatPersen.format(persen)
 
-                            if (ringkasan.total_keluar <= 0.0) {
-                                binding.txtKetAnggaran.text = "Belum ada pengeluaran tercatat."
-                            } else if (persen > 80.0) {
-                                binding.txtKetAnggaran.text = "Pengeluaran sudah melebihi 80% pemasukan."
+                            binding.lblAnggaran.text = if (pakaiBatasKhusus) {
+                                "Batas Pengeluaran"
                             } else {
-                                binding.txtKetAnggaran.text = "Pengeluaran masih di bawah pemasukan."
+                                "Pemasukan Terpakai"
+                            }
+                            binding.txtPersenAnggaran.text = if (pakaiBatasKhusus) {
+                                "$persenTeks% dari batas"
+                            } else {
+                                "$persenTeks% terpakai"
+                            }
+
+                            val colorResId = when {
+                                persen >= 100.0 -> R.color.expense_rose
+                                persen > 80.0 -> R.color.budget_amber
+                                else -> R.color.pine_primary
+                            }
+                            context?.let { ctx ->
+                                val warna = ContextCompat.getColor(ctx, colorResId)
+                                binding.progressAnggaran.setIndicatorColor(warna)
+                                binding.txtPersenAnggaran.setTextColor(warna)
+                            }
+
+                            if (pakaiBatasKhusus) {
+                                val batasTeks = "Rp ${formatAngka(batasPengeluaran)}"
+                                binding.txtKetAnggaran.text = when {
+                                    ringkasan.total_keluar <= 0.0 ->
+                                        "Belum ada pengeluaran dari batas $batasTeks."
+                                    persen >= 100.0 ->
+                                        "Pengeluaran sudah mencapai batas $batasTeks."
+                                    persen > 80.0 ->
+                                        "Mendekati target batas pengeluaran $batasTeks."
+                                    else ->
+                                        "Pengeluaran masih aman di bawah batas $batasTeks."
+                                }
+                            } else {
+                                if (ringkasan.total_keluar <= 0.0) {
+                                    binding.txtKetAnggaran.text = "Belum ada pengeluaran tercatat."
+                                } else if (persen > 80.0) {
+                                    binding.txtKetAnggaran.text = "Pengeluaran sudah melebihi 80% pemasukan."
+                                } else {
+                                    binding.txtKetAnggaran.text = "Pengeluaran masih di bawah pemasukan."
+                                }
                             }
                             berhasil = true
                         }
