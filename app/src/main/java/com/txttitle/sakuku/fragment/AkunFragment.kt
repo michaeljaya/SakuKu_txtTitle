@@ -159,7 +159,8 @@ class AkunFragment : Fragment() {
                 // Untuk cegah loop rekursif saat format ribuan menulis ulang teks, lalu cek ulang perubahan
                 if (sedangFormatBatas) return
                 sedangFormatBatas = true
-                val digitSaja = s?.toString()?.filter { it.isDigit() } ?: ""
+                // Batasi maksimal 12 digit (999.999.999.999, 15 karakter) agr aman dari overflow Long
+                val digitSaja = (s?.toString()?.filter { it.isDigit() } ?: "").take(12)
                 if (digitSaja.isEmpty()) {
                     binding.edtBatasPengeluaran.setText("")
                 } else {
@@ -168,7 +169,8 @@ class AkunFragment : Fragment() {
                         val hasil = formatRibuan(nilai)
                         if (hasil != s.toString()) {
                             binding.edtBatasPengeluaran.setText(hasil)
-                            binding.edtBatasPengeluaran.setSelection(hasil.length)
+                            val panjangTeks = binding.edtBatasPengeluaran.text?.length ?: 0
+                            binding.edtBatasPengeluaran.setSelection(hasil.length.coerceAtMost(panjangTeks))
                         }
                     }
                 }

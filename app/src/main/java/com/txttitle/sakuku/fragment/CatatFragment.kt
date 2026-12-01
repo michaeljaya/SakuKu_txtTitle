@@ -72,7 +72,8 @@ class CatatFragment : Fragment() {
                 val teksAsli = s?.toString() ?: ""
                 val kursor = binding.edtNominal.selectionStart.coerceAtLeast(0)
                 val jumlahDigitSebelumKursor = teksAsli.take(kursor).count { it.isDigit() }
-                val digitSaja = teksAsli.filter { it.isDigit() }
+                // Batasi maksimal 12 digit (999.999.999.999, 15 karakter) agar aman dari overflow Long
+                val digitSaja = teksAsli.filter { it.isDigit() }.take(12)
 
                 if (digitSaja.isEmpty()) {
                     binding.edtNominal.setText("")
@@ -92,7 +93,8 @@ class CatatFragment : Fragment() {
                                 if (hasil[posisiBaru].isDigit()) hitunganDigit++
                                 posisiBaru++
                             }
-                            binding.edtNominal.setSelection(posisiBaru)
+                            val panjangTeks = binding.edtNominal.text?.length ?: 0
+                            binding.edtNominal.setSelection(posisiBaru.coerceAtMost(panjangTeks))
                         }
                     }
                 }

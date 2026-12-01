@@ -120,6 +120,7 @@
                 android:layout_height="wrap_content"
                 android:digits="0123456789."
                 android:inputType="number"
+                android:maxLength="15"
                 android:textColor="@color/text_primary" />
         </com.google.android.material.textfield.TextInputLayout>
 

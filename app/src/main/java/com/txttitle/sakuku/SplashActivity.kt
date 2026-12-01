@@ -10,6 +10,11 @@ import com.txttitle.sakuku.databinding.ActivitySplashBinding
 class SplashActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivitySplashBinding
+    private val splashHandler = Handler(Looper.getMainLooper())
+    private val navigateRunnable = Runnable {
+        startActivity(Intent(this, MainActivity::class.java))
+        finish()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -17,10 +22,12 @@ class SplashActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         // Delay 0.65 detik lalu pindah ke MainActivity
-        Handler(Looper.getMainLooper()).postDelayed({
-            val intent = Intent(this, MainActivity::class.java)
-            startActivity(intent)
-            finish()
-        }, 650)
+        splashHandler.postDelayed(navigateRunnable, 650)
+    }
+
+    override fun onDestroy() {
+        // Batalkan navigasi tertunda bila user menekan Back atau Activity dihancurkan sebelum 0.65 detik
+        splashHandler.removeCallbacks(navigateRunnable)
+        super.onDestroy()
     }
 }
