@@ -10,24 +10,28 @@ import com.txttitle.sakuku.databinding.ActivitySplashBinding
 class SplashActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivitySplashBinding
-    private val splashHandler = Handler(Looper.getMainLooper())
-    private val navigateRunnable = Runnable {
-        startActivity(Intent(this, MainActivity::class.java))
-        finish()
-    }
+    private val handler = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        // Delay 0.65 detik lalu pindah ke MainActivity
-        splashHandler.postDelayed(navigateRunnable, 650)
     }
 
-    override fun onDestroy() {
-        // Batalkan navigasi tertunda bila user menekan Back atau Activity dihancurkan sebelum 0.65 detik
-        splashHandler.removeCallbacks(navigateRunnable)
-        super.onDestroy()
+    override fun onResume() {
+        super.onResume()
+        // Pindah ke MainActivity saat Splash tampil di layar depan
+        handler.removeCallbacksAndMessages(null)
+        handler.postDelayed({
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+            finish()
+        }, 650)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        // Hentikan timer saat user menekan Back atau berpindah layar
+        handler.removeCallbacksAndMessages(null)
     }
 }
